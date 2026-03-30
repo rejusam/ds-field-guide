@@ -1,0 +1,53 @@
+# Data — downloaded on first run, never committed
+**/data/
+*.csv
+*.parquet
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.bin
+*.npz
+*.npy
+
+# Notebook output
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# Model artefacts
+**/models/
+**/mlruns/
+**/artifacts/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+.env
+
+# System
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Quarto output
+_site/
+_book/
+*.html
+!**/templates/*.html

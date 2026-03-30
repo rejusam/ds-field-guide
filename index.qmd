@@ -1,0 +1,101 @@
+---
+title: "Data Science Field Guide"
+subtitle: "A project-first curriculum grounded in Aotearoa New Zealand"
+---
+
+During my postdoc at Massey University, a few of us started a Coders Club — mostly researchers who used data every day but had never formally studied machine learning. We met fortnightly. I led the data science sessions. The material here grew out of that preparation: notes I wrote the night before, notebooks I debugged the morning of, and problems I thought were worth spending an hour on together.
+
+The curriculum ended up much larger than what we covered in the club, but the spirit is the same. Every project uses real data, asks a question that matters, and tries to get to an answer you can actually explain.
+
+::: {.callout-tip}
+## Using this guide
+
+**Browse here** to read the code and follow the analysis.
+**[Clone the repo](https://github.com/rejusam/ds-field-guide)** to run the notebooks interactively — datasets download automatically on first run.
+
+```bash
+git clone https://github.com/rejusam/ds-field-guide.git
+cd ds-field-guide
+conda env create -f environment.yml
+conda activate ds-field-guide
+jupyter lab
+```
+:::
+
+---
+
+## Structure
+
+Four levels. Sixteen projects. Each level builds on the vocabulary of the one before it, but you can enter at any point.
+
+| Level | Theme | Central skill |
+|-------|-------|---------------|
+| **1 — The Craft** | Public health · demographics · environment · housing | Cleaning, EDA, regression, classification |
+| **2 — Language and Text** | Politics · science · health · te reo Māori | NLP, topic modelling, sentiment, transformers |
+| **3 — Vision and Signal** | Ecology · cardiology · climate · agriculture | CNNs, LSTMs, time series, transfer learning |
+| **4 — Systems and Scale** | Pipelines · equity · deployment · monitoring | MLOps, model cards, APIs, drift detection |
+
+---
+
+## Level 1 — The Craft
+
+The fundamentals, grounded in real NZ datasets. Before fitting any model, you need to know how to get data, clean it, and ask the right question.
+
+| Project | Data | Core methods |
+|---------|------|-------------|
+| [NZ COVID-19 Waves](level_1_the_craft/01_nz_covid19_waves/nz_covid19_waves.ipynb) | Our World in Data | Cleaning · rolling averages · log-linear regression |
+| [NZ Census: Regional Inequality](level_1_the_craft/02_nz_census_inequality/notebook.ipynb) | Stats NZ 2018 Census | Aggregation · feature engineering · classification |
+| [NZ Air Quality](level_1_the_craft/03_nz_air_quality/notebook.ipynb) | NIWA / Auckland Council | EDA · VIF · multiple regression |
+| [NZ Housing Prices](level_1_the_craft/04_nz_housing_prices/notebook.ipynb) | Kaggle / REINZ | sklearn Pipeline · model comparison · SHAP |
+
+---
+
+## Level 2 — Language and Text
+
+Text is everywhere in health and public administration. These four projects cover the methods used most often in practice — from fast rule-based tools to transformers.
+
+| Project | Data | Core methods |
+|---------|------|-------------|
+| [NZ Parliamentary Debates](level_2_language_and_text/01_parliamentary_debates/notebook.ipynb) | NZ Hansard | TF-IDF · LDA topic modelling |
+| [Epidemiology Abstracts](level_2_language_and_text/02_epidemiology_abstracts/notebook.ipynb) | PubMed / NCBI API | Clustering · LSA · keyword extraction |
+| [Health Sentiment Analysis](level_2_language_and_text/03_health_sentiment/notebook.ipynb) | HuggingFace | VADER · logistic regression · DistilBERT |
+| [Te Reo Māori: Language Patterns](level_2_language_and_text/04_te_reo_text/notebook.ipynb) | Te Hiku Media | N-grams · type-token ratio · code-switching |
+
+---
+
+## Level 3 — Vision and Signal
+
+Images, waveforms, and time series require different representations than tabular data. Level 3 covers the standard architectures for each.
+
+| Project | Data | Core methods |
+|---------|------|-------------|
+| [Aotearoa Bird Classification](level_3_vision_and_signal/01_nz_bird_classification/nz_bird_classification.ipynb) | iNaturalist | CNN from scratch · ResNet-18 · GradCAM |
+| [ECG Anomaly Detection](level_3_vision_and_signal/02_ecg_anomaly/notebook.ipynb) | PhysioNet MIT-BIH | BiLSTM · patient-level split · clinical threshold |
+| [NZ Climate Forecasting](level_3_vision_and_signal/03_nz_climate_forecast/notebook.ipynb) | NIWA CliFlo | STL · SARIMA · LSTM · walk-forward validation |
+| [Kiwifruit Disease Detection](level_3_vision_and_signal/04_kiwifruit_disease/notebook.ipynb) | Kaggle Plant Pathology | EfficientNet-B0 · multi-label BCE · GradCAM |
+
+---
+
+## Level 4 — Systems and Scale
+
+A model that only runs in a notebook is not a product. Level 4 covers the engineering and governance work that turns a trained model into something deployable and trustworthy.
+
+| Project | Data | Core methods |
+|---------|------|-------------|
+| [Reproducible ML Pipelines](level_4_systems_and_scale/01_ml_pipelines/notebook.ipynb) | Level 1 housing data | sklearn Pipeline · ColumnTransformer · MLflow |
+| [Model Cards and Health Equity](level_4_systems_and_scale/02_model_cards_equity/notebook.ipynb) | Synthetic NZ patient cohort | NZDep stratification · fairness metrics · model cards |
+| [Serving a Model as an API](level_4_systems_and_scale/03_model_serving/notebook.ipynb) | Any trained model | FastAPI · Pydantic · Docker |
+| [Monitoring a Deployed Model](level_4_systems_and_scale/04_monitoring_drift/notebook.ipynb) | Simulated production stream | KS test · PSI · Evidently |
+
+---
+
+## A note on New Zealand data
+
+I've used NZ data throughout — OWID (filtered for NZL), Stats NZ Census 2018, NIWA CliFlo station records, Auckland Council air quality monitors, NZ Hansard, Te Hiku Media corpora. Not because the methods are NZ-specific, but because working in a country I know means I can tell when the numbers look wrong.
+
+In Level 4, health equity analyses are stratified by ethnicity and NZDep index. This reflects standard practice in Aotearoa, where Te Tiriti o Waitangi obligations shape how health data should be collected, analysed, and reported.
+
+---
+
+*Dr Reju Sam John — Computational Epidemiologist · AI/ML Researcher · Auckland, New Zealand*
+[rejusamjohn.pages.dev](https://rejusamjohn.pages.dev) · [github.com/rejusam](https://github.com/rejusam)

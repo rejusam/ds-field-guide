@@ -1,0 +1,62 @@
+project:
+  type: book
+  output-dir: _site
+
+book:
+  title: "Data Science Field Guide"
+  subtitle: "A project-first curriculum grounded in Aotearoa New Zealand"
+  author: "Dr Reju Sam John"
+  date: "2025"
+  repo-url: https://github.com/rejusam/ds-field-guide
+  repo-actions: [issue, source]
+  search: true
+  sidebar:
+    style: docked
+    background: dark
+
+  chapters:
+    - index.qmd
+    - part: "Level 1 — The Craft"
+      chapters:
+        - level_1_the_craft/01_nz_covid19_waves/nz_covid19_waves.ipynb
+        - level_1_the_craft/02_nz_census_inequality/notebook.ipynb
+        - level_1_the_craft/03_nz_air_quality/notebook.ipynb
+        - level_1_the_craft/04_nz_housing_prices/notebook.ipynb
+    - part: "Level 2 — Language and Text"
+      chapters:
+        - level_2_language_and_text/01_parliamentary_debates/notebook.ipynb
+        - level_2_language_and_text/02_epidemiology_abstracts/notebook.ipynb
+        - level_2_language_and_text/03_health_sentiment/notebook.ipynb
+        - level_2_language_and_text/04_te_reo_text/notebook.ipynb
+    - part: "Level 3 — Vision and Signal"
+      chapters:
+        - level_3_vision_and_signal/01_nz_bird_classification/nz_bird_classification.ipynb
+        - level_3_vision_and_signal/02_ecg_anomaly/notebook.ipynb
+        - level_3_vision_and_signal/03_nz_climate_forecast/notebook.ipynb
+        - level_3_vision_and_signal/04_kiwifruit_disease/notebook.ipynb
+    - part: "Level 4 — Systems and Scale"
+      chapters:
+        - level_4_systems_and_scale/01_ml_pipelines/notebook.ipynb
+        - level_4_systems_and_scale/02_model_cards_equity/notebook.ipynb
+        - level_4_systems_and_scale/03_model_serving/notebook.ipynb
+        - level_4_systems_and_scale/04_monitoring_drift/notebook.ipynb
+
+format:
+  html:
+    theme: [darkly, custom.scss]
+    code-fold: false
+    highlight-style: github-dark
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    smooth-scroll: true
+    link-external-icon: true
+    link-external-newwindow: true
+    grid:
+      sidebar-width: 280px
+      body-width: 860px
+
+execute:
+  eval: false
+  echo: true
+  freeze: true
